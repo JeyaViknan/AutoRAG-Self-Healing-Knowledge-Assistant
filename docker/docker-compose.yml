@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: autorag-api
+    environment:
+      AUTORAG_REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    volumes:
+      - ../data:/app/data
+      - ../indexes:/app/indexes
+      - ../logs:/app/logs
+
+  redis:
+    image: redis:7-alpine
+    container_name: autorag-redis
+    ports:
+      - "6379:6379"
+
